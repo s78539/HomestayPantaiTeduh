@@ -4,276 +4,442 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Homestay Pantai Teduh — Seberang Takir, Kuala Terengganu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      /* Sunlit Beach Palette */
+      --bg-sand: #FCFBF7;          /* Bright sun-bleached sand */
+      --bg-tint: #F1ECE1;          /* Warm driftwood & seashell tint */
+      --text-charcoal: #1E2A2E;    /* Deep coastal slate charcoal */
+      --text-muted: #526368;       /* Muted sea-glass grey */
+      --sea-teal: #0B6E7D;         /* Clear South China Sea lagoon teal */
+      --sea-teal-hover: #08525E;   /* Deeper ocean hover */
+      --coral-accent: #E06D53;     /* Warm sunset coral */
+      --coral-hover: #C9573E;      /* Deep coral hover */
+      --border-hairline: #E2DDD2;  /* Soft sandy border */
+      --white: #FFFFFF;
+      --error-red: #B83A2D;
+      --success-green: #1E7A56;
+    }
 
-  <!-- 1. Clean Navigation Bar -->
-  <header>
-    <div class="container nav-inner">
-      <a href="#" class="brand">Homestay Pantai Teduh</a>
-      <nav class="nav-links">
-        <a href="#the-house">The House</a>
-        <a href="#rooms-rates">Rooms &amp; Rates</a>
-        <a href="#location">Location</a>
-        <a href="https://wa.me/60123456789?text=Assalamualaikum%20Homestay%20Pantai%20Teduh%2C%20I%20would%20like%20to%20ask%20about%20availability." target="_blank" class="btn-whatsapp-nav">Book via WhatsApp</a>
-      </nav>
-    </div>
-  </header>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  <!-- 2. Hero Section -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-eyebrow">Kampung Seberang Takir &middot; Kuala Terengganu</div>
-      <h1>A quiet 3-bedroom coastal family home, 4 minutes on foot from the beach.</h1>
-      <p class="hero-sub">Sleeps up to 8 guests comfortably. Covered parking for two cars, full cooking kitchen, and walking distance to morning nasi dagang stalls and evening keropok lekor.</p>
+    html {
+      scroll-behavior: smooth;
+    }
 
-      <!-- Quick Check-in Bar -->
-      <div class="quick-bar">
-        <div class="quick-field">
-          <label for="heroIn">Check-in</label>
-          <input type="date" id="heroIn" />
-        </div>
-        <div class="quick-field">
-          <label for="heroOut">Check-out</label>
-          <input type="date" id="heroOut" />
-        </div>
-        <div class="quick-field">
-          <label for="heroGuests">Guests</label>
-          <select id="heroGuests">
-            <option value="2">2 Guests</option>
-            <option value="4">4 Guests</option>
-            <option value="6" selected>6 Guests (Family)</option>
-            <option value="8">8 Guests (Max)</option>
-          </select>
-        </div>
-        <div class="quick-action">
-          <button class="btn-primary" onclick="transferDatesToBooking()">Check Rates</button>
-        </div>
-      </div>
+    body {
+      background-color: var(--bg-sand);
+      color: var(--text-charcoal);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
 
-      <!-- 3. Photo Bento Grid -->
-      <div class="bento-wrapper">
-        <div class="bento-grid" id="bentoGrid"></div>
-        <div class="bento-controls">
-          <button class="btn-outline-light" onclick="openUploadModal()">+ Add Host Photo</button>
-          <button class="btn-outline-light" onclick="openGalleryModal()">View all photos (<span id="photoCount">5</span>)</button>
-        </div>
-      </div>
-    </div>
-  </section>
+    h1, h2, h3, .serif {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 500;
+      color: var(--text-charcoal);
+      line-height: 1.25;
+    }
 
-  <!-- 4. The Space & Amenities -->
-  <section id="the-house" class="section-block">
-    <div class="container two-col">
-      <div class="host-story">
-        <h2 class="section-title">The House</h2>
-        <p class="section-lead">Built for families visiting Kuala Terengganu who want space to cook, rest, and walk to the sea.</p>
-        <p>
-          Homestay Pantai Teduh is our single-storey family home tucked down a quiet residential lane in Kampung Seberang Takir. You can hear the South China Sea from the front porch in the evening, and Pantai Teluk Ketapang is just a 4-minute walk away—close enough for a morning stroll before the sun gets too hot, without the traffic noise of the main coastal road.
-        </p>
-        <p>
-          Inside, the living room opens directly into a dining area for eight and a wet-and-dry kitchen stocked with proper pots, a rice cooker, and a Coway water dispenser. All three bedrooms are fitted with split-unit air-conditioning and ceiling fans, and the shaded porch fits two MPVs or sedans behind a locked gate.
-        </p>
-        <div class="host-signoff">
-          Hosted directly by <strong>Puan Noraini &amp; Family</strong> &middot; Local Seberang Takir residents since 1998.
-        </div>
-      </div>
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
 
-      <aside class="amenities-box">
-        <h3>Practical Essentials</h3>
-        <ul class="checklist">
-          <li><span class="check-icon">&#10003;</span> 3 Bedrooms (3 Queen Beds + 2 Extra Floor Mattresses)</li>
-          <li><span class="check-icon">&#10003;</span> 2 Bathrooms with Water Heaters &amp; Fresh Towels</li>
-          <li><span class="check-icon">&#10003;</span> Air-Conditioning in All 3 Bedrooms</li>
-          <li><span class="check-icon">&#10003;</span> Unifi Fibre Wi-Fi (300 Mbps) &amp; Smart TV</li>
-          <li><span class="check-icon">&#10003;</span> Covered Porch Parking for 2 Cars</li>
-          <li><span class="check-icon">&#10003;</span> Coway Water Dispenser, Fridge &amp; Full Gas Stove</li>
-          <li><span class="check-icon">&#10003;</span> Front-Load Washing Machine, Iron &amp; Hairdryer</li>
-          <li><span class="check-icon">&#10003;</span> Sejadah &amp; Qibla Direction Markers in Every Room</li>
-        </ul>
-      </aside>
-    </div>
-  </section>
+    /* 1. Clean Navigation Bar */
+    header {
+      background-color: var(--bg-sand);
+      border-bottom: 1px solid var(--border-hairline);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-  <!-- 5. House Rules & Pricing + Interactive Booking Panel -->
-  <section id="rooms-rates" class="section-block">
-    <div class="container booking-layout">
-      <div>
-        <h2 class="section-title">Rooms, Rates &amp; House Rules</h2>
-        <p class="section-lead">Honest direct rates with zero platform service fees.</p>
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 74px;
+    }
 
-        <table class="rate-table">
-          <thead>
-            <tr>
-              <th>Stay Type</th>
-              <th>Nights</th>
-              <th>Nightly Rate</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Weekday Stay</strong> (Whole House)</td>
-              <td>Sun &ndash; Wed</td>
-              <td><strong>RM 250</strong> / night</td>
-            </tr>
-            <tr>
-              <td><strong>Terengganu Weekend</strong> (Whole House)</td>
-              <td>Thu &ndash; Sat</td>
-              <td><strong>RM 280</strong> / night</td>
-            </tr>
-            <tr>
-              <td><strong>Security Deposit</strong> (Refundable)</td>
-              <td>Per stay</td>
-              <td>RM 100 (Returned at checkout)</td>
-            </tr>
-          </tbody>
-        </table>
+    .brand {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--sea-teal);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
 
-        <h3 style="font-size: 1.25rem; margin-bottom: 0.85rem;">Simple House Rules</h3>
-        <ul class="rules-list">
-          <li><strong>Check-in:</strong> From 3:00 PM (Self check-in lockbox code sent on arrival day).</li>
-          <li><strong>Check-out:</strong> By 12:00 PM sharp so our cleaner can prepare for the next family.</li>
-          <li><strong>Muslim-Friendly Kitchen:</strong> Strictly halal food and beverages only inside the house.</li>
-          <li><strong>No Smoking Indoors:</strong> Smoking is permitted only on the outdoor front porch.</li>
-          <li><strong>Quiet Hours:</strong> Please keep outdoor voices low after 11:00 PM out of respect for neighbours.</li>
-        </ul>
-      </div>
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
 
-      <!-- Reservation & Price Calculator -->
-      <div class="reservation-panel" id="bookingPanel">
-        <h3>Reserve Your Dates</h3>
-        <p style="font-size: 0.88rem; color: var(--text-muted);">Already-booked dates are checked automatically. Try promo code <strong>CUTI10</strong> for 10% off.</p>
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-charcoal);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
 
-        <form onsubmit="handleDirectBooking(event)">
-          <div class="form-row">
-            <div class="field-group">
-              <label for="bookIn">Check-in Date</label>
-              <input type="date" id="bookIn" onchange="calculateStay()" required />
-            </div>
-            <div class="field-group">
-              <label for="bookOut">Check-out Date</label>
-              <input type="date" id="bookOut" onchange="calculateStay()" required />
-            </div>
-          </div>
+    .nav-links a:hover {
+      color: var(--sea-teal);
+    }
 
-          <div class="form-row">
-            <div class="field-group">
-              <label for="guestName">Your Name</label>
-              <input type="text" id="guestName" placeholder="e.g. Ahmad Faizal" required />
-            </div>
-            <div class="field-group">
-              <label for="guestPhone">Malaysian WhatsApp No.</label>
-              <input type="text" id="guestPhone" placeholder="012-3456789" required />
-            </div>
-          </div>
+    .btn-whatsapp-nav {
+      background-color: var(--sea-teal);
+      color: var(--white) !important;
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color 0.2s;
+    }
 
-          <div class="promo-row">
-            <input type="text" id="promoInput" placeholder="Promo code (e.g. CUTI10)" />
-            <button type="button" class="btn-secondary" onclick="applyPromo()">Apply</button>
-          </div>
+    .btn-whatsapp-nav:hover {
+      background-color: var(--sea-teal-hover);
+    }
 
-          <div class="price-breakdown" id="priceBreakdown">
-            <div class="price-line"><span>Select dates to view nightly breakdown</span><span>RM 0</span></div>
-          </div>
+    /* 2. Hero Section */
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
 
-          <div id="bookingStatus" class="status-msg"></div>
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sea-teal);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
 
-          <div class="btn-group-stack">
-            <button type="submit" class="btn-primary">Confirm Dates &amp; Hold Booking</button>
-            <a id="waDynamicLink" href="https://wa.me/60123456789" target="_blank" class="btn-wa-direct">Send Dates Directly via WhatsApp</a>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      max-width: 780px;
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.015em;
+    }
 
-  <!-- 6. Neighbourhood & Nearby Spots -->
-  <section id="location" class="section-block" style="border-bottom: none;">
-    <div class="container two-col">
-      <div>
-        <h2 class="section-title">Neighbourhood &amp; Nearby Spots</h2>
-        <p class="section-lead">Everything you need for a Terengganu weekend is within a 10-minute drive.</p>
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin-bottom: 2rem;
+    }
 
-        <ul class="distance-list">
-          <li><span>Pantai Teluk Ketapang &amp; Sotong Celup Tepung Stalls</span><span class="distance-time">4 mins walk</span></li>
-          <li><span>Warung Nasi Dagang &amp; Keropok Lekor Seberang Takir</span><span class="distance-time">3 mins drive</span></li>
-          <li><span>Kuala Terengganu Drawbridge (Jambatan Angkat)</span><span class="distance-time">6 mins drive</span></li>
-          <li><span>Sultan Mahmud Airport (TGG)</span><span class="distance-time">7 mins drive</span></li>
-          <li><span>Universiti Malaysia Terengganu (UMT) &amp; UniSZA</span><span class="distance-time">12 mins drive</span></li>
-          <li><span>Pasar Payang &amp; Chinatown</span><span class="distance-time">14 mins drive</span></li>
-        </ul>
-      </div>
+    /* Quick Check-in Bar */
+    .quick-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      background: var(--white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      margin-bottom: 2.5rem;
+    }
 
-      <div>
-        <div class="map-frame">
-          <iframe
-            title="Map of Kampung Seberang Takir, Kuala Terengganu"
-            width="100%"
-            height="100%"
-            style="border:0;"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=103.1150%2C5.3450%2C103.1480%2C5.3720&amp;layer=mapnik&amp;marker=5.3585%2C103.1315">
-          </iframe>
-        </div>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.65rem;">
-          Exact Google Maps pin and gate lockbox code are shared immediately upon booking confirmation.
-        </p>
-      </div>
-    </div>
-  </section>
+    .quick-field {
+      padding: 0.9rem 1.2rem;
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+    }
 
-  <!-- 7. Simple Footer -->
-  <footer>
-    <div class="container footer-grid">
-      <div>
-        <div class="brand" style="margin-bottom: 0.4rem;">Homestay Pantai Teduh</div>
-        <p style="color: var(--text-muted);">Lot 1482, Lorong Pantai, Kampung Seberang Takir,<br />21300 Kuala Terengganu, Terengganu.</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://wa.me/60123456789" target="_blank">WhatsApp: +60 12-345 6789</a>
-        <a href="https://maps.google.com/?q=Seberang+Takir+Kuala+Terengganu" target="_blank">Google Maps</a>
-        <a href="https://instagram.com" target="_blank">Instagram (@pantaiteduh.kt)</a>
-      </div>
-    </div>
-  </footer>
+    .quick-field label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
 
-  <!-- Full Photo Lightbox Modal -->
-  <div class="modal-backdrop" id="galleryModal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>All Homestay Photos</h3>
-        <button class="btn-secondary" onclick="closeModal('galleryModal')">Close</button>
-      </div>
-      <div class="gallery-grid" id="fullGalleryGrid"></div>
-    </div>
-  </div>
+    .quick-field input,
+    .quick-field select {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-charcoal);
+      outline: none;
+    }
 
-  <!-- Host Photo Upload Modal -->
-  <div class="modal-backdrop" id="uploadModal">
-    <div class="modal-card" style="max-width: 480px;">
-      <div class="modal-header">
-        <h3>Add Photo to Gallery</h3>
-        <button class="btn-secondary" onclick="closeModal('uploadModal')">Close</button>
-      </div>
-      <form onsubmit="addHostPhoto(event)">
-        <div class="field-group">
-          <label for="photoCaptionInput">Room / Area Label</label>
-          <input type="text" id="photoCaptionInput" placeholder="e.g. Master Bedroom with Queen Bed" required />
-        </div>
-        <div class="field-group">
-          <label for="photoFileInput">Choose Photo from Device</label>
-          <input type="file" id="photoFileInput" accept="image/*" required />
-        </div>
-        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1.2rem;">Add to Homestay Gallery</button>
-      </form>
-    </div>
-  </div>
+    .quick-action {
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+    }
 
-  <script src="js/script.js"></script>
-</body>
-</html>
+    .btn-primary {
+      background-color: var(--coral-accent);
+      color: var(--white);
+      border: none;
+      padding: 0.85rem 1.6rem;
+      border-radius: 4px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--coral-hover);
+    }
+
+    /* 3. Photo Bento Grid */
+    .bento-wrapper {
+      position: relative;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      grid-template-rows: 220px 220px;
+      gap: 0.75rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .bento-item {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-tint);
+      cursor: pointer;
+    }
+
+    .bento-item.main-photo {
+      grid-row: 1 / 3;
+    }
+
+    .bento-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .bento-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 0.65rem;
+      left: 0.65rem;
+      background: rgba(252, 251, 247, 0.92);
+      color: var(--text-charcoal);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .bento-controls {
+      position: absolute;
+      bottom: 1rem;
+      right: 1rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-outline-light {
+      background: var(--bg-sand);
+      color: var(--text-charcoal);
+      border: 1px solid var(--text-charcoal);
+      padding: 0.5rem 0.95rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-outline-light:hover {
+      background: var(--white);
+    }
+
+    /* Section Dividers */
+    .section-block {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-lead {
+      color: var(--text-muted);
+      margin-bottom: 2.2rem;
+    }
+
+    /* 4. The Space & Amenities */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .host-story p {
+      margin-bottom: 1.2rem;
+      color: var(--text-charcoal);
+    }
+
+    .host-signoff {
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .amenities-box {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-hairline);
+      padding: 1.75rem;
+      border-radius: 6px;
+    }
+
+    .amenities-box h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .check-icon {
+      color: var(--sea-teal);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* 5. Rooms, Rates & Booking */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .rate-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+    }
+
+    .rate-table th,
+    .rate-table td {
+      text-align: left;
+      padding: 0.95rem 0.75rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .rate-table th {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .rules-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.95rem;
+    }
+
+    .rules-list li {
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .rules-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--coral-accent);
+      font-weight: bold;
+    }
+
+    /* Reservation Box */
+    .reservation-panel {
+      background: var(--white);
+      border: 1px solid var(--border-hairline);
+      padding: 1.75rem;
+      border-radius: 6px;
+    }
+
+    .reservation-panel h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      margin-top: 0.9rem;
+    }
+
+    .form-row .field-group {
+      margin-top: 0;
+    }
+
+    .field-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .field-group input,
+    .field-group select {
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      background: var(--bg-sand);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-charcoal);
+    }
+
+    .promo-row {
+      display: flex;
